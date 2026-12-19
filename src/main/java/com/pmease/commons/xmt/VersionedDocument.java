@@ -29,6 +29,7 @@ import org.dom4j.io.OutputFormat;
 import org.dom4j.io.SAXReader;
 import org.dom4j.io.XMLWriter;
 import org.xml.sax.EntityResolver;
+import org.xml.sax.SAXException;
 
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.core.util.HierarchicalStreams;
@@ -57,6 +58,13 @@ public final class VersionedDocument implements Document, Serializable {
 	static {
 		reader.setStripWhitespaceText(true);
 		reader.setMergeAdjacentText(true);
+		try {
+			reader.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+			reader.setFeature("http://xml.org/sax/features/external-general-entities", false);
+			reader.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+		} catch (SAXException e) {
+			throw new IllegalStateException("The XML parser cannot be secured against DOCTYPE declarations", e);
+		}
 	}
 
 	public VersionedDocument() {
