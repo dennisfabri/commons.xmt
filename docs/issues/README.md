@@ -13,5 +13,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [User files are parsed with an unhardened XML reader](xml-reader-not-hardened.md) | High | S | `SAXReader` allows DOCTYPE and external entities for every file JAuswertung opens |
 | [A file version without migration is only logged](unknown-version-only-logged.md) | Medium | M | A file from a newer program is unmarshalled anyway instead of being rejected as newer |
